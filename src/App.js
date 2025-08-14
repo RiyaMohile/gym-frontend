@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import './App.css';
 import Sidebar from './Components/Sidebar/sidebar';
@@ -9,25 +10,36 @@ import GeneralUser from './Pages/GeneralUser/generalUser';
 import MemberDetail from './Pages/Member Detail/memberDetail';
 import 'react-toastify/dist/ReactToastify.css';
 
+
 function App() {
-  const navigate = useNavigate();
-  const [isLogin, setIsLogin] = useState(true); // default true so dashboard shows
+  const navigate =useNavigate();
+  const [isLogin, setIsLogin] = useState(false)
 
-  useEffect(() => {
-    navigate('/dashboard'); // always redirect to dashboard first
-  }, []);
+  useEffect(()=>{
+    let isLogedIn = localStorage.getItem("isLogin");
+    if(isLogedIn){
+       setIsLogin(true);
+       navigate('/dashboard')
+    }
+    else{
+      setIsLogin(false);
+       navigate('/')
 
+    }
+  },[localStorage.getItem("isLogin")])
   return (
     <div className="flex">
-      {isLogin && <Sidebar />}
+      {
+        isLogin && <Sidebar/>
+      }
       <Routes>
-        <Route path="/" element={<Dashboard />} /> {/* "/" goes to dashboard */}
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/member" element={<Member />} />
-        <Route path="/specific/:page" element={<GeneralUser />} />
-        <Route path="/member/:id" element={<MemberDetail />} />
-        <Route path="/login" element={<Home />} /> {/* if you still want login page */}
+        <Route path='/' element={<Home/>}/>
+        <Route path='/dashboard' element={<Dashboard/>}/>
+        <Route path='/member' element={<Member/>}/>
+        <Route path='/specific/:page' element={<GeneralUser/>}/>
+        <Route path='/member/:id' element={<MemberDetail/>}/>
       </Routes>
+     
     </div>
   );
 }
